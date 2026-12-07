@@ -7,7 +7,9 @@
 # ATHENA flags (set before vendor/athena reads them)
 ATHENA_MAINTAINER := alexssandro56
 ATHENA_BUILD_TYPE ?= UNOFFICIAL
-# TARGET_INCLUDE_PENTAS := true    # after the Pentas port, see athena_manifest
+# After the ports (see athena_manifest README):
+# ATHENA_INCLUDE_INFINITY := true
+# TARGET_INCLUDE_PENTAS := true
 
 # Device setup comes from the Lineage product.
 $(call inherit-product, device/xiaomi/onyx/lineage_onyx.mk)
