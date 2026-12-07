@@ -219,6 +219,11 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/public
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 
+# Pentas (game sidebar), only when the tree carries it
+ifneq ($(wildcard packages/apps/Pentas/sepolicy/sepolicy.mk),)
+include packages/apps/Pentas/sepolicy/sepolicy.mk
+endif
+
 # Vendor security patch
 VENDOR_SECURITY_PATCH := 2026-10-01
 

@@ -4,4 +4,5 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_onyx.mk
+    $(LOCAL_DIR)/lineage_onyx.mk \
+    $(LOCAL_DIR)/ouroboros_onyx.mk
