@@ -3,42 +3,15 @@
      SPDX-FileCopyrightText: The OuroborOS Project
      SPDX-License-Identifier: Apache-2.0
 
-     What OuroborOS adds on top of the ZeroOne OS manifest (zero-17, LineageOS 24).
-     Use it as .repo/local_manifests/ouroboros.xml, or copy it into a fork of
-     ZeroOne-OS/android under snippets/ and <include> it from default.xml.
+     OuroborOS on top of pure LineageOS 24 (lineage-24.0). Only OuroborOS's
+     own repos are added; no other ROM's forks replace LineageOS projects.
+     Use it as .repo/local_manifests/ouroboros.xml, or fork LineageOS/android,
+     put this under snippets/ and <include> it from default.xml.
 -->
 <manifest>
-  <remote name="ouro"     fetch="https://github.com/alexssandro56/" />
-  <remote name="yasvara"  fetch="https://github.com/Yasvara/"           revision="refs/heads/yasvara-17.0" />
-  <remote name="infinity" fetch="https://github.com/ProjectInfinity-X/" revision="refs/heads/17" />
+  <remote name="ouro" fetch="https://github.com/alexssandro56/" revision="ouro-17" />
 
-  <!-- ===== OuroborOS's own repos ===== -->
-  <project path="vendor/ouroboros" name="android_vendor_ouroboros" remote="ouro" revision="ouro-17" />
-  <project path="device/xiaomi/onyx" name="android_device_xiaomi_onyx-" remote="ouro" revision="lineage-24.0" />
-
-  <!-- Merged forks: ZeroOne base + Yasvara (Pentas hooks) + Infinity X features.
-       Created by rom/scripts/ouro-port.sh; see rom/README.md. -->
-  <remove-project path="frameworks/base" />
-  <project path="frameworks/base" name="android_frameworks_base" remote="ouro" revision="ouro-17" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
-  <remove-project path="packages/apps/Settings" />
-  <project path="packages/apps/Settings" name="android_packages_apps_Settings" remote="ouro" revision="ouro-17" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
-
-  <!-- ===== Pentas and its dependencies (Yasvara) ===== -->
-  <project path="packages/apps/Pentas" name="android_packages_apps_Pentas" remote="yasvara" />
-  <project path="packages/apps/Rekam" name="android_packages_apps_Rekam" remote="yasvara" />
-  <project path="frameworks/libs/framefx" name="android_frameworks_libs_framefx" remote="yasvara" />
-  <!-- Thermal HAL that Pentas's mi_thermal_engine profiles talk to.
-       Not needed if the device keeps the stock thermal HAL. -->
-  <!-- <project path="hardware/xiaomi/thermal" name="android_hardware_xiaomi_thermal" remote="yasvara" /> -->
-
-  <!-- ===== Infinity X apps (stage 2) =====
-       They depend on Infinity's framework and custom-sdk changes: port those
-       into frameworks/base ouro-17 first, then uncomment and set
-       OURO_INCLUDE_INFINITY_APPS := true in the device product. -->
-  <!--
-  <project path="packages/services/OmniJaws" name="packages_services_OmniJaws" remote="infinity" />
-  <project path="packages/apps/OmniStyle" name="packages_apps_OmniStyle" remote="infinity" />
-  <project path="packages/services/AxQuickLook" name="packages_services_AxQuickLook" remote="infinity" />
-  <project path="packages/overlays/Themes" name="packages_overlays_Themes" remote="infinity" />
-  -->
+  <project path="vendor/ouroboros"            name="android_vendor_ouroboros"            remote="ouro" />
+  <project path="packages/apps/OuroCenter"    name="android_packages_apps_OuroCenter"    remote="ouro" />
+  <project path="device/xiaomi/onyx"          name="android_device_xiaomi_onyx-"         remote="ouro" revision="lineage-24.0" />
 </manifest>

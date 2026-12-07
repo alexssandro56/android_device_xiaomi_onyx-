@@ -4,5 +4,7 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <!-- Overrides for OuroborOS defaults go here. -->
+    <!-- Lets Ouro Center's Modo Jogo turn Do Not Disturb on and off.
+         Keep AOSP's camera2 entry; add any package the device needs. -->
+    <string name="config_defaultDndAccessPackages" translatable="false">com.android.camera2:org.ouroboros.center</string>
 </resources>
