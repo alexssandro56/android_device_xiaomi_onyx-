@@ -1,4 +1,6 @@
 <manifest version="8.0" type="device" target-level="202404">
+    <!-- The kernel is 6.12, which the Android 17 FCMs only list at kernel FCM level 202504. -->
+    <kernel target-level="202504" />
     <hal format="aidl">
         <name>android.hardware.gatekeeper</name>
         <fqname>IGatekeeper/default</fqname>
