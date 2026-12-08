@@ -12,8 +12,8 @@ ATHENA_INCLUDE_WEATHER := true
 ATHENA_INCLUDE_OPTIMIZER := true
 ATHENA_INCLUDE_QUICKLOOK := true
 # ATHENA_INCLUDE_INFINITY := true
-# LockStyles (Lunaris): after frameworks/base has it and snippets/athena-lockstyles.xml is synced
-# ATHENA_INCLUDE_LOCKSTYLES := true
+# LockStyles (Lunaris): merged (AthenaOs-onyx/android_frameworks_base#1)
+ATHENA_INCLUDE_LOCKSTYLES := true
 # Pentas (ShadeDark): GameSpace merged (AthenaOs-onyx/android_frameworks_base#4)
 TARGET_INCLUDE_PENTAS := true
 
