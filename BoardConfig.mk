@@ -62,9 +62,10 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     hardware/qcom-caf/common/vendor_framework_compatibility_matrix.xml \
 
 DEVICE_MATRIX_FILE := hardware/qcom-caf/common/compatibility_matrix_aidl.xml
+# manifest_audio_qti_services.xml is installed by the audio primary-hal as a
+# vendor VINTF fragment; merging it here too declares its HALs twice.
 DEVICE_MANIFEST_FILE += \
-    $(DEVICE_PATH)/configs/hidl/manifest.xml \
-    hardware/qcom-caf/sm8750/audio/primary-hal/configs/sun/manifest_audio_qti_services.xml
+    $(DEVICE_PATH)/configs/hidl/manifest.xml
 
 # Kernel
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
