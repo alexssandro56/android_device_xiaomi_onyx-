@@ -219,6 +219,11 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/public
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 
+# ATHENA (vendor/athena), only when the tree carries it
+ifneq ($(wildcard vendor/athena/config/BoardConfigAthena.mk),)
+include vendor/athena/config/BoardConfigAthena.mk
+endif
+
 # Pentas (game sidebar), only when the tree carries it
 ifneq ($(wildcard packages/apps/Pentas/sepolicy/sepolicy.mk),)
 include packages/apps/Pentas/sepolicy/sepolicy.mk
