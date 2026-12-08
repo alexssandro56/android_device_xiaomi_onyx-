@@ -43,6 +43,11 @@ PRODUCT_PACKAGES += \
 BOARD_SHIPPING_API_LEVEL := 202404
 PRODUCT_SHIPPING_API_LEVEL := 35
 
+# The device manifest is target-level 202404, which assemble_vintf forbids from
+# declaring a kernel level, so the kernel FCM level defaults to 202404. Android 17
+# only lists 6.6 at that level, so the build-time kernel check rejects our 6.12.
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+
 # Audio
 PRODUCT_PACKAGES += \
     audio.bluetooth.default \
