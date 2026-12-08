@@ -73,3 +73,10 @@ genfscon sysfs /devices/platform/soc/soc:xiaomi_fingerprint/wakeup u:object_r:sy
 
 # Walt
 genfscon proc /sys/walt u:object_r:proc_walt:s0
+
+# Pentas
+genfscon sysfs /devices/virtual/touch/touch_dev/gamespace_touch_profile         u:object_r:sysfs_gamespace_touch:s0
+genfscon sysfs /devices/virtual/touch/touch_dev/gamespace_touch_capabilities    u:object_r:sysfs_gamespace_touch:s0
+genfscon sysfs /devices/virtual/touch/touch_dev/gamespace_touch_stats           u:object_r:sysfs_gamespace_touch:s0
+genfscon sysfs /devices/virtual/thermal/power_save                              u:object_r:sysfs_power_save:s0
+genfscon sysfs /firmware/devicetree/base/soc/mca_strategy_quick_charge          u:object_r:vendor_sysfs_devicetree_soc:s0
