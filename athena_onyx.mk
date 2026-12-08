@@ -17,4 +17,8 @@ $(call inherit-product, device/xiaomi/onyx/lineage_onyx.mk)
 # ATHENA
 $(call inherit-product, vendor/athena/config/common.mk)
 
+# Bypass charging tile (packages/apps/BypassCharging, AthenaOs-onyx)
+PRODUCT_PACKAGES += \
+    BypassCharging
+
 PRODUCT_NAME := athena_onyx
