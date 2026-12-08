@@ -7,11 +7,12 @@
 # ATHENA flags (set before vendor/athena reads them)
 ATHENA_MAINTAINER := alexssandro56
 ATHENA_BUILD_TYPE ?= UNOFFICIAL
-# After the framework ports are merged (AthenaOs-onyx/android_frameworks_base PRs):
-# ATHENA_INCLUDE_WEATHER := true      # PR #3
-# ATHENA_INCLUDE_OPTIMIZER := true    # PR #3
+# Weather and optimizer: frameworks/base changes merged (AthenaOs-onyx/android_frameworks_base#3)
+ATHENA_INCLUDE_WEATHER := true
+ATHENA_INCLUDE_OPTIMIZER := true
 # ATHENA_INCLUDE_INFINITY := true
-# TARGET_INCLUDE_PENTAS := true
+# Pentas (ShadeDark): GameSpace merged (AthenaOs-onyx/android_frameworks_base#4)
+TARGET_INCLUDE_PENTAS := true
 
 # Device setup comes from the Lineage product.
 $(call inherit-product, device/xiaomi/onyx/lineage_onyx.mk)
