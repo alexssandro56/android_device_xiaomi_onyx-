@@ -10,6 +10,7 @@ ATHENA_BUILD_TYPE ?= UNOFFICIAL
 # Weather and optimizer: frameworks/base changes merged (AthenaOs-onyx/android_frameworks_base#3)
 ATHENA_INCLUDE_WEATHER := true
 ATHENA_INCLUDE_OPTIMIZER := true
+ATHENA_INCLUDE_QUICKLOOK := true
 # ATHENA_INCLUDE_INFINITY := true
 # Pentas (ShadeDark): GameSpace merged (AthenaOs-onyx/android_frameworks_base#4)
 TARGET_INCLUDE_PENTAS := true
