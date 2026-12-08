@@ -83,10 +83,13 @@ BOARD_MKBOOTIMG_INIT_ARGS += --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
 
 BOARD_USES_QCOM_MERGE_DTBS_SCRIPT := true
 
-TARGET_KERNEL_SOURCE := kernel/xiaomi/onyx
+# Kernel: Yasvara's onyx kernel (CLO 6.12), kernel/xiaomi/sm8735 and its -modules and
+# -devicetrees (the kernel links arch/arm64/boot/dts/vendor to ../sm8735-devicetrees).
+TARGET_KERNEL_SOURCE := kernel/xiaomi/sm8735
+# Clang 21, which that kernel is validated with (bindgen cannot load Clang 22's libclang)
+TARGET_KERNEL_CLANG_VERSION := r563880c
 TARGET_KERNEL_CONFIG := \
     gki_defconfig \
-    vendor/custom.config \
     vendor/sun_perf.config \
     vendor/onyx_perf.config \
 
@@ -108,8 +111,8 @@ BOARD_BOOTCONFIG := \
 
 # Kernel modules
 first_stage_modules := $(strip $(shell sed 's/#.*$$//;/^$$/d' $(TARGET_KERNEL_SOURCE)/modules.list.msm.sun $(DEVICE_PATH)/modules/modules.list.first_stage))
-second_stage_modules := $(strip $(shell cat $(DEVICE_PATH)/modules/modules.list.second_stage))
-vendor_dlkm_modules := $(strip $(shell cat $(DEVICE_PATH)/modules/modules.list.vendor_dlkm))
+second_stage_modules := $(strip $(shell sed 's/#.*$$//;/^$$/d' $(DEVICE_PATH)/modules/modules.list.second_stage))
+vendor_dlkm_modules := $(strip $(shell sed 's/#.*$$//;/^$$/d' $(DEVICE_PATH)/modules/modules.list.vendor_dlkm))
 
 bzl-modules = $(shell sed -n '$(foreach b,$(1),/^$(b)/,/^]/p;)' $(TARGET_KERNEL_SOURCE)/modules.bzl | sed -n 's,^[[:space:]]*".*/\([^"]*\)".*,\1,p')
 gki_modules := $(strip $(call bzl-modules,_COMMON_GKI _ARM64_GKI))
@@ -123,9 +126,9 @@ BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(first_stage_modules)
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(first_stage_modules) $(second_stage_modules)
 
 BOOT_KERNEL_MODULES := $(first_stage_modules) $(second_stage_modules)
-SYSTEM_KERNEL_MODULES := $(gki_modules) $(kunit_modules)
+SYSTEM_KERNEL_MODULES := $(gki_modules)
 
-TARGET_KERNEL_EXT_MODULE_ROOT := kernel/xiaomi/onyx-modules
+TARGET_KERNEL_EXT_MODULE_ROOT := kernel/xiaomi/sm8735-modules
 TARGET_KERNEL_EXT_MODULES := \
     qcom/opensource/mmrm-driver \
     qcom/opensource/mm-drivers/hw_fence \
@@ -154,7 +157,7 @@ TARGET_KERNEL_EXT_MODULES := \
     qcom/opensource/touch-drivers \
     qcom/opensource/video-driver \
     qcom/opensource/wlan/platform \
-    qcom/opensource/wlan/qcacld-3.0/.wcn7750 \
+    qcom/opensource/wlan/qcacld-3.0 \
     qcom/opensource/bt-kernel \
     nxp/opensource/driver
 
