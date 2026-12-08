@@ -7,7 +7,9 @@
 # ATHENA flags (set before vendor/athena reads them)
 ATHENA_MAINTAINER := alexssandro56
 ATHENA_BUILD_TYPE ?= UNOFFICIAL
-# After the ports (see athena_manifest README):
+# After the framework ports are merged (AthenaOs-onyx/android_frameworks_base PRs):
+# ATHENA_INCLUDE_WEATHER := true      # PR #3
+# ATHENA_INCLUDE_OPTIMIZER := true    # PR #3
 # ATHENA_INCLUDE_INFINITY := true
 # TARGET_INCLUDE_PENTAS := true
 
