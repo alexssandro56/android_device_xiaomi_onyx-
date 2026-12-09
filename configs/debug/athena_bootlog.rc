@@ -1,0 +1,14 @@
+# ATHENA debug, eng builds only: keep the boot log on the rescue partition,
+# which isn't encrypted, so it can be read from recovery after a bootloop.
+# Remove this (and its lines in BoardConfig.mk/device.mk) once the ROM boots.
+
+on post-fs-data
+    mkdir /mnt/rescue/athena 0775 root root
+    start athena_bootlog
+
+service athena_bootlog /system/bin/logcat -b all -v threadtime -f /mnt/rescue/athena/logcat.txt -r 4096 -n 4
+    user root
+    group root log
+    seclabel u:r:su:s0
+    disabled
+    oneshot

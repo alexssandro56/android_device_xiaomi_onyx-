@@ -531,3 +531,9 @@ $(call inherit-product, vendor/xiaomi/onyx/onyx-vendor.mk)
 
 # Vendor MiuiCamera
 $(call inherit-product-if-exists, device/xiaomi/onyx-miuicamera/device.mk)
+
+# ATHENA debug (eng only): boot log on the rescue partition. Remove once the ROM boots.
+ifeq ($(TARGET_BUILD_VARIANT),eng)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/debug/athena_bootlog.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/athena_bootlog.rc
+endif

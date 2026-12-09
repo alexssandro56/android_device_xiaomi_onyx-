@@ -110,6 +110,12 @@ BOARD_BOOTCONFIG := \
     androidboot.hypervisor.protected_vm.supported=true \
     androidboot.vendor.qspa=true
 
+# ATHENA debug (eng only): boot permissive so the boot log on the rescue
+# partition (configs/debug/athena_bootlog.rc) can be written. Remove with it.
+ifeq ($(TARGET_BUILD_VARIANT),eng)
+BOARD_BOOTCONFIG += androidboot.selinux=permissive
+endif
+
 # Kernel modules
 first_stage_modules := $(strip $(shell sed 's/#.*$$//;/^$$/d' $(TARGET_KERNEL_SOURCE)/modules.list.msm.sun $(DEVICE_PATH)/modules/modules.list.first_stage))
 second_stage_modules := $(strip $(shell sed 's/#.*$$//;/^$$/d' $(DEVICE_PATH)/modules/modules.list.second_stage))
