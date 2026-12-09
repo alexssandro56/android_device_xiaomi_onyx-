@@ -84,11 +84,10 @@ BOARD_MKBOOTIMG_INIT_ARGS += --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
 
 BOARD_USES_QCOM_MERGE_DTBS_SCRIPT := true
 
-# Kernel: Yasvara's onyx kernel (CLO 6.12), kernel/xiaomi/sm8735 and its -modules and
-# -devicetrees (the kernel links arch/arm64/boot/dts/vendor to ../sm8735-devicetrees).
+# Kernel: ZeroOne's onyx kernel (android15-6.6, HyperOS 4 ADSP), kernel/xiaomi/sm8735 and
+# its -modules and -devicetrees (the kernel links arch/arm64/boot/dts/vendor to
+# ../sm8735-devicetrees).
 TARGET_KERNEL_SOURCE := kernel/xiaomi/sm8735
-# Clang 21, which that kernel is validated with (bindgen cannot load Clang 22's libclang)
-TARGET_KERNEL_CLANG_VERSION := r563880c
 TARGET_KERNEL_CONFIG := \
     gki_defconfig \
     vendor/sun_perf.config \
@@ -127,7 +126,7 @@ BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(first_stage_modules)
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(first_stage_modules) $(second_stage_modules)
 
 BOOT_KERNEL_MODULES := $(first_stage_modules) $(second_stage_modules)
-SYSTEM_KERNEL_MODULES := $(gki_modules)
+SYSTEM_KERNEL_MODULES := $(gki_modules) $(kunit_modules)
 
 TARGET_KERNEL_EXT_MODULE_ROOT := kernel/xiaomi/sm8735-modules
 TARGET_KERNEL_EXT_MODULES := \
@@ -158,7 +157,7 @@ TARGET_KERNEL_EXT_MODULES := \
     qcom/opensource/touch-drivers \
     qcom/opensource/video-driver \
     qcom/opensource/wlan/platform \
-    qcom/opensource/wlan/qcacld-3.0 \
+    qcom/opensource/wlan/qcacld-3.0/.wcn7750 \
     qcom/opensource/bt-kernel \
     nxp/opensource/driver
 
