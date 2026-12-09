@@ -21,6 +21,13 @@ ATHENA_INCLUDE_BCR := true
 ATHENA_INCLUDE_MATLOG := true
 ATHENA_INCLUDE_BTHELPER := true
 
+# ATHENA's name in place of ZeroOne's. Listed here, before anything is inherited, so it
+# wins over vendor/lineage's overlay that names ZeroOne (vendor/athena/config/common.mk).
+PRODUCT_PACKAGE_OVERLAYS += vendor/athena/overlay/branding
+# No ZeroOne Hub boot animation styles: they carry ZeroOne's logo. ATHENA's animation
+# replaces the default one.
+ZEROONE_BOOTANIMATION_STYLES :=
+
 # Device setup comes from the Lineage product.
 $(call inherit-product, device/xiaomi/onyx/lineage_onyx.mk)
 
