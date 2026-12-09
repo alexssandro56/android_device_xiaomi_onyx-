@@ -16,6 +16,10 @@ ATHENA_INCLUDE_QUICKLOOK := true
 ATHENA_INCLUDE_LOCKSTYLES := true
 # Pentas (ShadeDark): GameSpace merged (AthenaOs-onyx/android_frameworks_base#4)
 TARGET_INCLUDE_PENTAS := true
+# From Lunaris: call recording, on-device log reader, Bluetooth headset settings
+ATHENA_INCLUDE_BCR := true
+ATHENA_INCLUDE_MATLOG := true
+ATHENA_INCLUDE_BTHELPER := true
 
 # Device setup comes from the Lineage product.
 $(call inherit-product, device/xiaomi/onyx/lineage_onyx.mk)
