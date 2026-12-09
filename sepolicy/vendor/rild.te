@@ -2,3 +2,6 @@ get_prop(rild, vendor_miui_region_prop)
 get_prop(rild, vendor_miui_singlesim_prop)
 set_prop(rild, vendor_deviceid_prop)
 set_prop(rild, vendor_sno_prop)
+
+# MIUI props (ro.miui.*, ro.carrier.name, ro.tiantong) that don't exist here
+dontaudit rild default_prop:file read;
