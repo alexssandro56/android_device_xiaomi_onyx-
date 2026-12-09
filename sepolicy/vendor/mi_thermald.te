@@ -33,3 +33,5 @@ allow mi_thermald vendor_sysfs_kgsl:dir r_dir_perms;
 allow mi_thermald vendor_sysfs_kgsl:file rw_file_perms;
 allow mi_thermald vendor_sysfs_kgsl:lnk_file r_file_perms;
 allow mi_thermald vendor_sysfs_xm_power:file rw_file_perms;
+
+r_dir_file(mi_thermald, sysfs_power_save)

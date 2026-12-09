@@ -1,0 +1,2 @@
+# Xiaomi rescue partition (/mnt/rescue), checked by e2fsck at mount
+allow fsck vendor_rescue_block_device:blk_file rw_file_perms;

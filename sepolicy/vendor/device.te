@@ -11,5 +11,8 @@ type vendor_fingerprint_device, dev_type;
 # Miev
 type miev_device, dev_type;
 
+# Rescue
+type vendor_rescue_block_device, dev_type;
+
 # Touchfeature
 type touchfeature_device, dev_type;
