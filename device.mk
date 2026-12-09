@@ -64,6 +64,8 @@ PRODUCT_PACKAGES += \
     libagm_mixer_plugin \
     libagm_pcm_plugin \
     libaudiochargerlistener \
+    libaudiocorehal.qti \
+    libaudioeffecthal.qti \
     libbatterylistener \
     libcustomva_intf \
     libfmpal \
