@@ -115,8 +115,10 @@ second_stage_modules := $(strip $(shell sed 's/#.*$$//;/^$$/d' $(DEVICE_PATH)/mo
 vendor_dlkm_modules := $(strip $(shell sed 's/#.*$$//;/^$$/d' $(DEVICE_PATH)/modules/modules.list.vendor_dlkm))
 
 bzl-modules = $(shell sed -n '$(foreach b,$(1),/^$(b)/,/^]/p;)' $(TARGET_KERNEL_SOURCE)/modules.bzl | sed -n 's,^[[:space:]]*".*/\([^"]*\)".*,\1,p')
-gki_modules := $(strip $(call bzl-modules,_COMMON_GKI _ARM64_GKI))
-kunit_modules := $(strip $(call bzl-modules,_KUNIT_FRAMEWORK _KUNIT_COMMON _KUNIT_CLK))
+# ZeroOne's 6.12 config builds aes-neon-blk into the kernel and leaves the KFENCE KUnit
+# test off, so neither is a module.
+gki_modules := $(filter-out aes-neon-blk.ko,$(strip $(call bzl-modules,_COMMON_GKI _ARM64_GKI)))
+kunit_modules := $(filter-out kfence_test.ko,$(strip $(call bzl-modules,_KUNIT_FRAMEWORK _KUNIT_COMMON _KUNIT_CLK)))
 
 BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(gki_modules)
 BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(TARGET_KERNEL_SOURCE)/modules.vendor_blocklist.msm.sun
