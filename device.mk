@@ -449,6 +449,17 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     android.hardware.thermal-service.qti
 
+# Lockscreen clock plugins (Evolution X's SystemUIClocks)
+ifneq ($(wildcard packages/apps/SystemUIClocks/clocks.mk),)
+$(call inherit-product, packages/apps/SystemUIClocks/clocks.mk)
+endif
+
+# Theme store (Evolution X's AxThemeStore); uses frameworks/base's ThemeEngine
+ifneq ($(wildcard packages/apps/ThemeStore/Android.bp),)
+PRODUCT_PACKAGES += \
+    AxThemeStore
+endif
+
 # Touchscreen
 # The device tree has its own vendor.xiaomi.hw.touchfeature (with ITouchFeatureCallback);
 # turn off the older copy in Evolution X's hardware/xiaomi so the two do not clash.
