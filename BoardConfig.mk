@@ -62,10 +62,13 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     hardware/qcom-caf/common/vendor_framework_compatibility_matrix.xml \
 
 DEVICE_MATRIX_FILE := hardware/qcom-caf/common/compatibility_matrix_aidl.xml
-# manifest_audio_qti_services.xml is installed by the audio primary-hal as a
-# vendor VINTF fragment; merging it here too declares its HALs twice.
+# The audio HALs (libaudiocorehal.qti, libagmipcservice, libpalipcservice) come
+# from the blobs, so the source primary-hal's VINTF fragment is never installed:
+# declare them here, or audiohalservice aborts registering agmservice and the
+# boot hangs on the boot animation.
 DEVICE_MANIFEST_FILE += \
-    $(DEVICE_PATH)/configs/hidl/manifest.xml
+    $(DEVICE_PATH)/configs/hidl/manifest.xml \
+    hardware/qcom-caf/sm8750/audio/primary-hal/configs/sun/manifest_audio_qti_services.xml
 
 # Kernel
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
