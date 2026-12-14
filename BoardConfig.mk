@@ -84,7 +84,7 @@ BOARD_MKBOOTIMG_INIT_ARGS += --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
 
 BOARD_USES_QCOM_MERGE_DTBS_SCRIPT := true
 
-# Kernel: ZeroOne's onyx kernel (android15-6.6, HyperOS 4 ADSP), kernel/xiaomi/sm8735 and
+# Kernel: ZeroOne's onyx kernel (6.12.y), kernel/xiaomi/sm8735 and
 # its -modules and -devicetrees (the kernel links arch/arm64/boot/dts/vendor to
 # ../sm8735-devicetrees).
 TARGET_KERNEL_SOURCE := kernel/xiaomi/sm8735
