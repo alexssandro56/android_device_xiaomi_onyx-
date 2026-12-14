@@ -461,9 +461,6 @@ PRODUCT_PACKAGES += \
 endif
 
 # Touchscreen
-# The device tree has its own vendor.xiaomi.hw.touchfeature (with ITouchFeatureCallback);
-# turn off the older copy in Evolution X's hardware/xiaomi so the two do not clash.
-$(call soong_config_set,xiaomi,disable_touchfeature_aidl,true)
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.touchscreen.multitouch.jazzhand.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.touchscreen.multitouch.jazzhand.xml
 
