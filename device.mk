@@ -57,15 +57,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     audioadsprpcd \
     audiohalservice.qti \
-    libagm \
-    libagmclient \
-    libagmipcservice \
     libagm_compress_plugin \
     libagm_mixer_plugin \
     libagm_pcm_plugin \
     libaudiochargerlistener \
-    libaudiocorehal.qti \
-    libaudioeffecthal.qti \
     libbatterylistener \
     libcustomva_intf \
     libfmpal \
@@ -105,33 +100,12 @@ AUDIO_HAL_DIR := hardware/qcom-caf/sm8750/audio/primary-hal
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/audio/audio_effects_config.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_tuna/audio_effects_config.xml \
     $(LOCAL_PATH)/configs/audio/audio_module_config_primary.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/audio_module_config_primary.xml \
-    $(LOCAL_PATH)/configs/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_tuna/audio_policy_configuration.xml \
-    $(LOCAL_PATH)/configs/audio/vendor_audio_interfaces.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vendor_audio_interfaces.xml
-
-# AGM, PAL and the audio HAL are built from source, and they read their data
-# from /vendor: AGM loads every .acdb under /vendor/etc/acdbdata/<card> (the
-# card is tuna-mtp), PAL reads resourcemanager_<card>.xml and
-# mixer_paths_<card>.xml from /vendor/etc/audio/sku_<sku> (or /vendor/etc
-# when no SKU is set) and usecaseKvManager.xml from /vendor/etc. Xiaomi's own
-# AGM and PAL read the same data from /odm, so the blobs only ship it there:
-# without these copies AGM fails to start, audiohalservice aborts on the
-# mandatory agmservice, audioserver never comes up and system_server's
-# watchdog restarts the framework in a loop.
-# Fluence_acdb_cal.acdb is the calibration Xiaomi's AGM picks for the units
-# with the aw882xx amplifiers.
-ONYX_AUDIO_BLOBS := vendor/xiaomi/onyx/proprietary/odm/etc
-
-PRODUCT_COPY_FILES += \
-    $(ONYX_AUDIO_BLOBS)/acdbdata/Fluence/Fluence_acdb_cal.acdb:$(TARGET_COPY_OUT_VENDOR)/etc/acdbdata/tuna_mtp/Fluence_acdb_cal.acdb \
-    $(ONYX_AUDIO_BLOBS)/audio/sku_tuna/mixer_paths_tuna_mtp.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_tuna/mixer_paths_tuna_mtp.xml \
-    $(ONYX_AUDIO_BLOBS)/audio/sku_tuna/mixer_paths_tuna_mtp.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_paths_tuna_mtp.xml \
-    $(ONYX_AUDIO_BLOBS)/audio/sku_tuna/resourcemanager_tuna_mtp.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_tuna/resourcemanager_tuna_mtp.xml \
-    $(ONYX_AUDIO_BLOBS)/audio/sku_tuna/resourcemanager_tuna_mtp.xml:$(TARGET_COPY_OUT_VENDOR)/etc/resourcemanager_tuna_mtp.xml \
-    $(ONYX_AUDIO_BLOBS)/usecaseKvManager.xml:$(TARGET_COPY_OUT_VENDOR)/etc/usecaseKvManager.xml
+    $(LOCAL_PATH)/configs/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_tuna/audio_policy_configuration.xml
 
 PRODUCT_COPY_FILES += \
     $(AUDIO_HAL_DIR)/../pal/configs/sun/Hapticsconfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/Hapticsconfig.xml \
     $(AUDIO_HAL_DIR)/configs/sun/quasar_config.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_tuna/quasar_config.xml \
+    $(AUDIO_HAL_DIR)/configs/sun/vendor_audio_interfaces.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vendor_audio_interfaces.xml \
     $(AUDIO_HAL_DIR)/configs/sun/microphone_characteristics.xml:$(TARGET_COPY_OUT_VENDOR)/etc/microphone_characteristics.xml \
 
 PRODUCT_COPY_FILES += \
