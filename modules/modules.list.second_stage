@@ -9,6 +9,7 @@ gpio-mi-t1.ko
 pci-msm-drv.ko
 clk-scmi.ko
 evacc-tuna.ko
+debugcc-kera.ko
 debugcc-sun.ko
 debugcc-tuna.ko
 videocc-tuna.ko
@@ -17,12 +18,11 @@ msm_gpi.ko
 qcom_cpuss_sleep_stats.ko
 qcom_cpuss_sleep_stats_v4.ko
 pcie-pdc.ko
-qcom_pdr_msg.ko
 pdr_interface.ko
+qcom_pdr_msg.ko
 qmi_helpers.ko
 heap_mem_ext_v01.ko
 msm_memshare.ko
-mem-offline.ko
 smp2p.ko
 smp2p_sleepstate.ko
 qsee_ipc_irq_bridge.ko
@@ -32,6 +32,7 @@ eud.ko
 llcc_perfmon.ko
 llcc_heuristics.ko
 boot_stats.ko
+tmecom-intf.ko
 qcom_va_minidump.ko
 qcom_dynamic_ramoops.ko
 hung_task_enh.ko
@@ -60,6 +61,7 @@ qti_pmic_glink.ko
 altmode-glink.ko
 qti_battery_debug.ko
 charger-ulog-glink.ko
+pmic-glink-debug.ko
 wcd_usbss_i2c.ko
 dmesg_dumper.ko
 gh_tlmm_vm_mem_access.ko
@@ -75,7 +77,9 @@ hvc_gunyah.ko
 msm_geni_serial.ko
 rdbg.ko
 qcom_iommu_debug.ko
+drm_dp_aux_bus.ko
 drm_display_helper.ko
+lt9611uxc.ko
 qseecom_proxy.ko
 qcom-i2c-pmic.ko
 spi-msm-geni.ko
@@ -88,6 +92,7 @@ phy-msm-ssusb-qmp.ko
 phy-msm-snps-eusb2.ko
 phy-msm-m31-eusb2.ko
 dwc3-msm.ko
+xhci-sideband.ko
 f_fs_ipc_log.ko
 usb_f_cdev.ko
 usb_f_ccid.ko
@@ -173,6 +178,8 @@ ddr_cdev.ko
 qti_cpufreq_cdev.ko
 thermal_config.ko
 qti_devfreq_cdev.ko
+max31760_fan.ko
+gpu_dump_skip_cdev.ko
 mi_thermal_interface.ko
 qcom_edac.ko
 qcom-cpufreq-hw-debug.ko
@@ -182,6 +189,7 @@ leds-qcom-lpg.ko
 leds-qti-flash.ko
 leds-awrgb21024.ko
 si_core_module.ko
+mem_object.ko
 qcom-rng.ko
 qcom_pil_info.ko
 rproc_qcom_common.ko
@@ -239,6 +247,7 @@ stm_console.ko
 stm_heartbeat.ko
 stm_ftrace.ko
 snd-usb-audio-qmi.ko
+snd-soc-hdmi-codec.ko
 qrtr-smd.ko
 qrtr-tun.ko
 qrtr-mhi.ko
