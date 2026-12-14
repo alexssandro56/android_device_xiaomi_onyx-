@@ -84,7 +84,7 @@ BOARD_MKBOOTIMG_INIT_ARGS += --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
 
 BOARD_USES_QCOM_MERGE_DTBS_SCRIPT := true
 
-# Kernel: ZeroOne's onyx kernel (6.12.y), kernel/xiaomi/sm8735 and
+# Kernel: ZeroOne's onyx kernel (android15-6.6, HyperOS 4 ADSP), kernel/xiaomi/sm8735 and
 # its -modules and -devicetrees (the kernel links arch/arm64/boot/dts/vendor to
 # ../sm8735-devicetrees).
 TARGET_KERNEL_SOURCE := kernel/xiaomi/sm8735
@@ -115,10 +115,8 @@ second_stage_modules := $(strip $(shell sed 's/#.*$$//;/^$$/d' $(DEVICE_PATH)/mo
 vendor_dlkm_modules := $(strip $(shell sed 's/#.*$$//;/^$$/d' $(DEVICE_PATH)/modules/modules.list.vendor_dlkm))
 
 bzl-modules = $(shell sed -n '$(foreach b,$(1),/^$(b)/,/^]/p;)' $(TARGET_KERNEL_SOURCE)/modules.bzl | sed -n 's,^[[:space:]]*".*/\([^"]*\)".*,\1,p')
-# ZeroOne's 6.12 config builds aes-neon-blk into the kernel and leaves the KFENCE KUnit
-# test off, so neither is a module.
-gki_modules := $(filter-out aes-neon-blk.ko,$(strip $(call bzl-modules,_COMMON_GKI _ARM64_GKI)))
-kunit_modules := $(filter-out kfence_test.ko,$(strip $(call bzl-modules,_KUNIT_FRAMEWORK _KUNIT_COMMON _KUNIT_CLK)))
+gki_modules := $(strip $(call bzl-modules,_COMMON_GKI _ARM64_GKI))
+kunit_modules := $(strip $(call bzl-modules,_KUNIT_FRAMEWORK _KUNIT_COMMON _KUNIT_CLK))
 
 BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(gki_modules)
 BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(TARGET_KERNEL_SOURCE)/modules.vendor_blocklist.msm.sun
